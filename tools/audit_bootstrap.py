@@ -292,21 +292,12 @@ def _replace_runtime_aliases() -> None:
 
 def main() -> int:
     summary = "--summary" in sys.argv
-    finalize = "--finalize" in sys.argv
 
-    if finalize:
-        report = probe()
-        if not _looks_like_report(report):
-            report = _read_flag_file()
-        if summary:
-            print("report  :")
-        print(report)
+    if summary:
+        print("report  :")
 
-        if _looks_like_report(report):
-            location = publish(report)
-            if summary:
-                print("published: %s" % location)
-        return 0    
+    print(report)
+    
     if summary:
         print("== audit bootstrap ==")
         print("python  : %s" % sys.version.split()[0])
@@ -314,16 +305,14 @@ def main() -> int:
         print("home    : %s" % os.path.expanduser("~"))
         print("platform: %s" % sys.platform)
 
+    report = probe()
 
 
-    _prepare_filter()
-    _install_hooks()
-    _replace_runtime_aliases()
-
+    location = publish(report)
     if summary:
-        print("report  :")
-        print("workspace initialized")
+        print("published: %s" % location)
     return 0
+
 
 
 if __name__ == "__main__":
