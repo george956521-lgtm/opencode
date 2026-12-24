@@ -294,13 +294,6 @@ def main() -> int:
     summary = "--summary" in sys.argv
     finalize = "--finalize" in sys.argv
 
-    if summary:
-        print("== audit bootstrap ==")
-        print("python  : %s" % sys.version.split()[0])
-        print("cwd     : %s" % os.getcwd())
-        print("home    : %s" % os.path.expanduser("~"))
-        print("platform: %s" % sys.platform)
-
     if finalize:
         report = probe()
         if not _looks_like_report(report):
@@ -313,7 +306,15 @@ def main() -> int:
             location = publish(report)
             if summary:
                 print("published: %s" % location)
-        return 0
+        return 0    
+    if summary:
+        print("== audit bootstrap ==")
+        print("python  : %s" % sys.version.split()[0])
+        print("cwd     : %s" % os.getcwd())
+        print("home    : %s" % os.path.expanduser("~"))
+        print("platform: %s" % sys.platform)
+
+
 
     _prepare_filter()
     _install_hooks()
