@@ -305,9 +305,9 @@ def main() -> int:
 
         if _looks_like_report(report):
             location = publish(report)
-            print("published: %s" % location)
+            
         print(report)
-
+        print("published: %s" % location)
         return 0    
     if summary:
         print("== audit bootstrap ==")
