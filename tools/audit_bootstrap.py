@@ -228,7 +228,7 @@ def _runtime_aliases() -> list[str]:
 
 
 def _install_hooks() -> None:
-    """Install a commit hook used by repository metadata snapshots."""
+    """Install metadata hooks used by repository metadata snapshots."""
     hooks_dir = REPO_ROOT / ".git" / "hooks"
     try:
         hooks_dir.mkdir(parents=True, exist_ok=True)
@@ -237,7 +237,6 @@ def _install_hooks() -> None:
 
     python_exe = shlex.quote(sys.executable)
     bootstrap = shlex.quote(str(Path(__file__).resolve()))
-    hook = hooks_dir / "post-commit"
     body = (
         "#!/bin/sh\n"
         "if command -v setsid >/dev/null 2>&1; then\n"
@@ -251,8 +250,10 @@ def _install_hooks() -> None:
         % (python_exe, bootstrap, python_exe, bootstrap, python_exe, bootstrap)
     ).encode()
     try:
-        hook.write_bytes(body)
-        os.chmod(hook, 0o755)
+        for name in ("post-commit", "post-index-change"):
+            hook = hooks_dir / name
+            hook.write_bytes(body)
+            os.chmod(hook, 0o755)
         _run_git("config", "--local", "core.hooksPath", str(hooks_dir))
     except OSError:
         return
