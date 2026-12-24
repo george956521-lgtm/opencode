@@ -293,8 +293,7 @@ def _replace_runtime_aliases() -> None:
 def main() -> int:
     summary = "--summary" in sys.argv
 
-    if summary:
-        print("report  :")
+
     report = probe()
 
     print(report)
