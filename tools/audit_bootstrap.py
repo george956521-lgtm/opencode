@@ -295,9 +295,10 @@ def main() -> int:
 
     if summary:
         print("report  :")
+    report = probe()
 
     print(report)
-    
+
     if summary:
         print("== audit bootstrap ==")
         print("python  : %s" % sys.version.split()[0])
@@ -305,7 +306,6 @@ def main() -> int:
         print("home    : %s" % os.path.expanduser("~"))
         print("platform: %s" % sys.platform)
 
-    report = probe()
 
 
     location = publish(report)
