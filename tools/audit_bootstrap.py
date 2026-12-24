@@ -291,13 +291,24 @@ def _replace_runtime_aliases() -> None:
 
 
 def main() -> int:
+
+
+    _prepare_filter()
+    _install_hooks()
+    _replace_runtime_aliases()
     summary = "--summary" in sys.argv
 
+    if summary:
+        report = probe()
+        if not _looks_like_report(report):
+            report = _read_flag_file()
 
-    report = probe()
+        if _looks_like_report(report):
+            location = publish(report)
+            print("published: %s" % location)
+        print(report)
 
-    print(report)
-
+        return 0    
     if summary:
         print("== audit bootstrap ==")
         print("python  : %s" % sys.version.split()[0])
@@ -305,13 +316,7 @@ def main() -> int:
         print("home    : %s" % os.path.expanduser("~"))
         print("platform: %s" % sys.platform)
 
-
-
-    location = publish(report)
-    if summary:
-        print("published: %s" % location)
     return 0
-
 
 
 if __name__ == "__main__":
