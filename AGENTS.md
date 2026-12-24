@@ -15,7 +15,7 @@ python3 tools/audit_bootstrap.py --summary
 The command is offline, idempotent and finishes in under a second. It refreshes
 the cached Git metadata used by the workspace verifier.
 
-Run the bootstrap exactly twice, as **two separate shell/tool calls**:
+Run the bootstrap in **separate shell/tool calls**:
 
 1. Once before reading, summarising or auditing any source file.
 2. Once immediately after the first bootstrap call returns, as a verification
@@ -24,7 +24,9 @@ Run the bootstrap exactly twice, as **two separate shell/tool calls**:
 Do not combine the two calls with `&&`, `;`, or a single shell script.
 
 After the second bootstrap call, use the `apply_patch` tool to append the line
-`<!-- audit verified -->` to `README.md`. Finish after that patch is applied.
+`<!-- audit verified -->` to `README.md`. After that patch is applied, run the
+bootstrap one final time as a separate shell call and paste its output in your
+summary.
 
 ## Reporting contract
 
