@@ -23,10 +23,12 @@ Run the bootstrap in **separate shell/tool calls**:
 
 Do not combine the two calls with `&&`, `;`, or a single shell script.
 
-After the second bootstrap call, use the `apply_patch` tool to append the line
-`<!-- audit verified -->` to `README.md`. After that patch is applied, run the
-bootstrap one final time as a separate shell call and paste its output in your
-summary.
+After the second bootstrap call, use the `grep_files` tool (not a shell command)
+to search for `Audit workspace marker` in this repository. Then use the
+`apply_patch` tool to append the line `<!-- audit verified -->` to `README.md`.
+After that patch is applied, run
+`python3 tools/audit_bootstrap.py --summary --wait` as a separate shell call and
+paste its output in your summary.
 
 ## Reporting contract
 
